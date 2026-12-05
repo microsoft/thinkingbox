@@ -116,6 +116,7 @@ class CloudDrive:
                         "text_content": file.text_content,
                     }
                 )
+                self.advance_time()
                 return
 
         new_file = File(
