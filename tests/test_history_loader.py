@@ -135,6 +135,24 @@ def test_metafile_load_for_test_file_absent(tmp_path):
     assert MetaFile.load_for_test_file(py_file) is None
 
 
+def test_metafile_load_for_test_file_dotted_stem(tmp_path):
+    """A test file whose stem contains a dot loads <stem>.meta.yaml, not a
+    file named after the stem's first part."""
+    py_file = tmp_path / "cloud_drive.v2.py"
+    py_file.write_text("")
+    (tmp_path / "cloud_drive.meta.yaml").write_text(
+        "$history:\n  other:\n    - {T: Text, role: user, content: wrong file}\n"
+    )
+    assert MetaFile.load_for_test_file(py_file) is None
+
+    (tmp_path / "cloud_drive.v2.meta.yaml").write_text(
+        "$history:\n  mine:\n    - {T: Text, role: user, content: right file}\n"
+    )
+    meta = MetaFile.load_for_test_file(py_file)
+    assert meta is not None
+    assert list(meta.history_raw) == ["mine"]
+
+
 RAW_MESSAGES = [
     {"T": "Text", "message_id": "t1", "role": "user", "content": "Hello"},
     {"T": "Text", "role": "assistant", "content": "Hi"},

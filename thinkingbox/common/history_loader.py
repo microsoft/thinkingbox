@@ -81,7 +81,7 @@ class MetaFile:
     @classmethod
     def load_for_test_file(cls, test_file: Path) -> "MetaFile | None":
         """Return MetaFile if <stem>.meta.yaml exists alongside test_file, else None."""
-        meta_path = test_file.with_suffix("").with_suffix(".meta.yaml")
+        meta_path = test_file.with_name(test_file.stem + ".meta.yaml")
         if not meta_path.is_file():
             return None
         return cls.load(meta_path)
